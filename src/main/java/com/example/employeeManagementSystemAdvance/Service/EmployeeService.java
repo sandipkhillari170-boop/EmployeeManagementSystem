@@ -27,7 +27,7 @@ public class EmployeeService {
 
     public CreateResponseDto createE(CreateResponseDto createResponseDto) {
         if(employeeRepository.existsByEmail(createResponseDto.getEmail())){
-            throw new DuplicateExceptionHandler("Empployee with email " +createResponseDto.getEmail()+"is already exist");
+            throw new DuplicateExceptionHandler("Empployee with email " + createResponseDto.getEmail() +"is already exist");
         }
          Employee employee = mapToEntity(createResponseDto);           // convert in Entity
          employee.setCreateAt(String.valueOf(LocalDateTime.now()));
@@ -42,7 +42,7 @@ public class EmployeeService {
     public CreateResponseDto getE(Long id) {
         Employee employee =
                 employeeRepository.findById(id).
-                orElseThrow(()-> new ResourceNotFoundException("Employee with " +id+ "is not found"));
+                orElseThrow(()-> new ResourceNotFoundException("\"Employee with \" +id+ \"is not found\""));
         return mapToDTO(employee);
     }
 

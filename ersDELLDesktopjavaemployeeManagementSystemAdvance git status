@@ -1,0 +1,18 @@
+[33mcommit fab37392ace47ef3c2e04531b0ea20487a6d4ac1[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m
+Merge: 3cb3e04 f9c3916
+Author: sandip khillari <sandipkhillari170@gmail.com>
+Date:   Thu Aug 20 18:50:52 2026 +0530
+
+    Merge branch 'main' of https://github.com/sandipkhillari170-boop/EmployeeManagementSystem
+
+[33mcommit f9c3916558b21aff1f95b2876cf31844c79d2a09[m
+Author: sandip khillari <sandipkhillari170@gmail.com>
+Date:   Thu Aug 20 18:40:06 2026 +0530
+
+    Initial commit
+
+[33mcommit 3cb3e04a2f5c0781dcc3ed6560247702e7330405[m
+Author: sandip khillari <sandipkhillari170@gmail.com>
+Date:   Thu Aug 20 18:38:36 2026 +0530
+
+    initial commit
