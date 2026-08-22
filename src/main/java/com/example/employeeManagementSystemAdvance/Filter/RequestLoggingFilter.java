@@ -6,8 +6,9 @@ import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
+import java.util.UUID;
 
-//@Component
+@Component
 public class RequestLoggingFilter implements Filter {
     public void doFilter(ServletRequest request,
                          ServletResponse response,
@@ -21,6 +22,9 @@ public class RequestLoggingFilter implements Filter {
         //RESPONSE
         HttpServletResponse httpResponse =
                 (HttpServletResponse) response;
+
+        String requestId = UUID.randomUUID().toString();
+        httpResponse.setHeader("Request-TD",  requestId);
 
         //REQUEST INFORMATION
         String url = httpRequest.getRequestURI();
