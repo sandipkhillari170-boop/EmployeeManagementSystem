@@ -36,14 +36,23 @@ public class RequestLoggingFilter implements Filter {
         System.out.println("http Method :"+ method);
 
         // REQUSR GOES TO CONTROLLER
-        filterChain.doFilter(request,response);
-        Long endTime = System.currentTimeMillis();
+        try
+        {
+            filterChain.doFilter(request,response);
+
+        } catch(Exception e){}
+        finally {
+            Long endTime = System.currentTimeMillis();
+            Long duration = endTime - satrTime;
+            System.out.println(httpResponse.getStatus());
+            System.out.println("total duration : "+ duration);
+
+            System.out.println("DONE");
+        }
+
+
 
         //RESPONSE INFORMATION
-        Long duration = endTime - satrTime;
-        System.out.println(httpResponse.getStatus());
-        System.out.println("total duration : "+ duration);
 
-        System.out.println("DONE");
     }
 }
