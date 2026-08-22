@@ -7,7 +7,7 @@ import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 
-@Component
+//@Component
 public class RequestLoggingFilter implements Filter {
     public void doFilter(ServletRequest request,
                          ServletResponse response,
