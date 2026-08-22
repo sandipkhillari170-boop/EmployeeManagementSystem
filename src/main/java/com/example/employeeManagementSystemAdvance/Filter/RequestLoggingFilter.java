@@ -2,6 +2,7 @@ package com.example.employeeManagementSystemAdvance.Filter;
 
 import jakarta.servlet.*;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
@@ -12,16 +13,33 @@ public class RequestLoggingFilter implements Filter {
                          ServletResponse response,
                          FilterChain filterChain)
             throws IOException, ServletException {
+
+        //REQUEST
         HttpServletRequest httpRequest =
                 (HttpServletRequest) request;
 
+        //RESPONSE
+        HttpServletResponse httpResponse =
+                (HttpServletResponse) response;
+
+        //REQUEST INFORMATION
         String url = httpRequest.getRequestURI();
         String method = httpRequest.getMethod();
+        Long satrTime = System.currentTimeMillis();
 
+        //PRINT INFORMATION
         System.out.println("url :"+ url);
         System.out.println("http Method :"+ method);
 
+        // REQUSR GOES TO CONTROLLER
         filterChain.doFilter(request,response);
+        Long endTime = System.currentTimeMillis();
+
+        //RESPONSE INFORMATION
+        Long duration = endTime - satrTime;
+        System.out.println(httpResponse.getStatus());
+        System.out.println("total duration : "+ duration);
+
         System.out.println("DONE");
     }
 }
